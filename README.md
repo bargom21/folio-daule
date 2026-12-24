@@ -8,6 +8,7 @@ Biblioteca virtual en PHP, MySQL, HTML y CSS que reúne los libros, guías y mat
 - `despliegue/` — lo necesario para publicarla en un hosting con PHP y MySQL:
   - `folio_db_hosting.sql`: la estructura de la base sin crear usuarios de MySQL (en un hosting compartido el usuario se crea desde el panel).
   - `alwaysdata.sh`: instalación automática en alwaysdata.
+  - `serv00.sh`: instalación automática en serv00.
   - `material/`: la guía de estudio de la Revolución Francesa (2.º Bachillerato, Historia) que se publica como recurso aprobado.
 
 ## Publicar en alwaysdata (plan gratuito)
@@ -27,6 +28,19 @@ unzip -q folio-daule.zip && FOLIO_SRC=~/folio-daule bash folio-daule/despliegue/
 ```
 
 El script copia Folio a `~/www`, configura la conexión, crea las tablas con los datos de prueba, publica la guía y cambia la contraseña del administrador por una nueva que muestra al final. Si se vuelve a ejecutar, conserva los datos que ya existan.
+
+## Publicar en serv00 (plan gratuito)
+
+1. En el panel DevilWEB, pestaña **MySQL → + Add database**: crear la base con un usuario nuevo y su contraseña (sin comillas dobles ni barras invertidas).
+2. Entrar por SSH con los datos del correo de activación (en Windows, desde PowerShell): `ssh LOGIN@sN.serv00.com`.
+3. Ejecutar:
+
+```bash
+git clone --depth 1 https://github.com/bargom21/folio-daule.git ~/folio-daule
+bash ~/folio-daule/despliegue/serv00.sh
+```
+
+El script detecta el servidor MySQL, pide el nombre de la base, el usuario y la contraseña, copia Folio a `~/domains/LOGIN.serv00.net/public_html` y hace lo mismo que la versión de alwaysdata. serv00 elimina las cuentas que pasan 90 días sin iniciar sesión en DevilWEB o por SSH.
 
 ## Cuentas de prueba
 
