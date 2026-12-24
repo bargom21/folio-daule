@@ -1,0 +1,57 @@
+FOLIO · Biblioteca virtual de la Unidad Educativa Daule
+=======================================================
+
+Requisitos: XAMPP 8.2 (Apache, PHP 8.2 y MariaDB/MySQL) en Windows.
+
+INSTALACIÓN
+1. Copie la carpeta "folio" dentro de C:\xampp\htdocs
+   (debe quedar C:\xampp\htdocs\folio\index.php).
+2. Abra el Panel de control de XAMPP e inicie Apache y MySQL.
+3. En C:\xampp\php\php.ini revise estas líneas y luego reinicie Apache:
+      upload_max_filesize=25M
+      post_max_size=30M
+      extension=fileinfo        (sin punto y coma al inicio)
+4. Entre a http://localhost/phpmyadmin
+   - Cree la base de datos "folio_db" con la intercalación utf8mb4_unicode_ci.
+   - Selecciónela y, en la pestaña "Importar", importe sql/folio_db.sql
+     (crea las 5 tablas, los 6 cursos, las 12 asignaturas, el administrador
+     y el usuario de MySQL "folio_app").
+   - OPCIONAL, para la demostración: importe también sql/datos_demo.sql
+     (5 docentes, 3 estudiantes y 18 recursos; sus PDF ya están en uploads).
+5. Abra http://localhost/folio
+
+CUENTAS
+- Administrador: admin@folio.local / Admin2026*
+- Cuentas de prueba (solo si importó datos_demo.sql), contraseña Folio2026*:
+    Docentes:    cmendoza@folio.local, lparedes@folio.local, mcedeno@folio.local,
+                 jalvarado@folio.local, psuarez@folio.local
+    Estudiantes: avillamar@folio.local (8.º EGB), vmoreira@folio.local (3.º Bach.),
+                 kfranco@folio.local (10.º EGB)
+
+USO DESDE UN CELULAR
+- El celular debe estar en la misma red Wi-Fi que la computadora con XAMPP.
+- Averigüe la IP de la computadora (cmd > ipconfig, "Dirección IPv4").
+- En el celular abra http://ESA-IP/folio  (ejemplo: http://192.168.1.50/folio).
+- Si no abre, permita "Apache HTTP Server" en el Firewall de Windows (redes privadas).
+
+INSTALACIÓN EN EL SERVIDOR DE LA INSTITUCIÓN (computadora del laboratorio)
+1. Instale XAMPP 8.2 y siga los pasos 1 a 5 de INSTALACIÓN.
+2. Asigne una contraseña a la cuenta root de MySQL y restrinja phpMyAdmin al propio
+   servidor: en C:\xampp\apache\conf\extra\httpd-xampp.conf, dentro del bloque
+   de phpMyAdmin, deje la línea "Require local".
+3. Asigne a la computadora una IP fija (ejemplo 192.168.1.50) desde la configuración
+   de red de Windows o reservándola en el router.
+4. Permita "Apache HTTP Server" en el Firewall de Windows Defender solo para redes privadas.
+5. Abra el Panel de control de XAMPP como administrador y marque las casillas
+   "Service" (Svc) de Apache y MySQL para que arranquen solos con Windows.
+6. Desde un celular conectado al Wi-Fi de la institución abra http://192.168.1.50/folio
+   y compruebe: un estudiante no puede abrir admin/panel.php, el buscador filtra bien
+   y en el celular aparece el menú ☰.
+
+ANTES DEL USO REAL
+- Cambie la contraseña del administrador (Usuarios > Nueva contraseña > Asignar).
+- Desactive las cuentas de prueba o no importe datos_demo.sql.
+- Respalde cada mes la base folio_db (phpMyAdmin > Exportar) y la carpeta uploads.
+
+Las carpetas uploads, includes y sql están protegidas con .htaccess.
+Las tipografías Merriweather e Inter tienen licencia SIL Open Font License (ver carpeta fonts).

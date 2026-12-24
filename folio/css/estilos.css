@@ -1,0 +1,193 @@
+/* =====================================================================
+   Folio · Hoja de estilos
+   ===================================================================== */
+
+/* 1. Variables ------------------------------------------------------ */
+:root{
+  --tinta:#1E3A5F; --papel:#FAF7F2; --dorado:#C8963E;
+  --aprobado:#2E7D32; --pendiente:#B45309; --rechazado:#C62828;
+  --texto:#1F2937; --gris:#6B7280; --borde:#E5E0D6; --blanco:#fff;
+  --radio:8px; --sombra:0 8px 20px rgba(0,0,0,.12);
+}
+
+/* 2. Tipografías locales (carpeta fonts) ----------------------------- */
+@font-face{font-family:"Merriweather"; src:url("../fonts/merriweather-700.woff2") format("woff2"); font-weight:700; font-display:swap}
+@font-face{font-family:"Inter"; src:url("../fonts/inter-400.woff2") format("woff2"); font-weight:400; font-display:swap}
+@font-face{font-family:"Inter"; src:url("../fonts/inter-600.woff2") format("woff2"); font-weight:600; font-display:swap}
+
+/* 3. Estilos generales ---------------------------------------------- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Inter",system-ui,sans-serif; font-size:16px; line-height:1.55; color:var(--texto);
+     background:var(--papel); min-height:100vh; display:flex; flex-direction:column}
+h1,h2,h3{font-family:"Merriweather",Georgia,serif; color:var(--tinta); line-height:1.25; margin:0 0 .6em}
+h1{font-size:1.75rem}
+h1::after{content:""; display:block; width:56px; height:3px; background:var(--dorado); margin-top:.45em; border-radius:2px}
+h2{font-size:1.2rem}
+h3{font-size:1.02rem}
+a{color:var(--tinta)}
+.contenedor{width:100%; max-width:1180px; margin:0 auto; padding:28px 20px 48px; flex:1}
+.gris{color:var(--gris); font-size:.88rem}
+.nota{color:var(--gris); font-size:.9rem}
+.vacio{background:var(--blanco); border:1px dashed var(--borde); border-radius:var(--radio); padding:24px; text-align:center; color:var(--gris)}
+.pie{background:var(--tinta); color:#cbd5e1; text-align:center; font-size:.85rem; padding:14px}
+.pie p{margin:0}
+
+/* 4. Menú ------------------------------------------------------------ */
+.barra{background:var(--tinta); color:var(--blanco); display:flex; align-items:center; flex-wrap:wrap;
+       gap:12px; padding:12px 24px; position:sticky; top:0; z-index:10}
+.logo{font-family:"Merriweather",Georgia,serif; font-weight:700; font-size:1.35rem; color:var(--blanco);
+      text-decoration:none; margin-right:auto}
+.menu{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.menu a{color:#e2e8f0; text-decoration:none; padding:6px 10px; border-radius:6px; font-size:.95rem}
+.menu a:hover{background:rgba(255,255,255,.1)}
+.menu a.activo{color:var(--blanco); box-shadow:inset 0 -3px 0 var(--dorado)}
+.menu .usuario{color:#cbd5e1; font-size:.85rem; padding:0 6px}
+.menu .salir{border:1px solid rgba(255,255,255,.35)}
+.contador{background:var(--dorado); color:var(--tinta); font-weight:600; font-size:.75rem; border-radius:999px; padding:1px 7px; margin-left:4px}
+#menu-toggle{display:none}
+.btn-menu{display:none; font-size:1.5rem; cursor:pointer; line-height:1; padding:2px 8px}
+#menu-toggle:checked ~ .menu{display:flex}
+
+/* 5. Formularios y botones ------------------------------------------ */
+.boton{display:inline-block; background:var(--tinta); color:var(--blanco); border:0; border-radius:6px;
+       padding:10px 18px; font:600 .95rem "Inter",sans-serif; text-decoration:none; cursor:pointer; transition:.2s}
+.boton:hover{background:#2B4F7E}
+.boton-claro{background:var(--blanco); color:var(--tinta); border:1px solid var(--tinta)}
+.boton-claro:hover{background:#EEF2F7}
+.boton-aprobar{background:var(--aprobado)}
+.boton-rechazar{background:var(--rechazado)}
+.enlace,.enlace-quitar{background:none; border:0; padding:0; font:600 .9rem "Inter",sans-serif; cursor:pointer; color:var(--tinta); text-decoration:underline}
+.enlace-quitar{color:var(--rechazado)}
+input,select,textarea{font:inherit; color:inherit; background:var(--blanco); border:1px solid #CFC8BA; border-radius:6px; padding:9px 11px; width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--dorado); border-color:var(--dorado)}
+input[type=color]{padding:2px; width:44px; height:38px}
+.formulario{display:grid; gap:14px}
+.formulario label{display:grid; gap:6px; font-weight:600; font-size:.92rem}
+.formulario .boton{justify-self:start}
+.dos-columnas{grid-template-columns:1fr 1fr}
+.dos-columnas .completa{grid-column:1 / -1}
+.en-linea{grid-template-columns:2fr 2fr 2fr auto; align-items:center}
+.tarjeta-form{background:var(--blanco); border:1px solid var(--borde); border-radius:12px; padding:32px; max-width:480px; margin:10px auto}
+.tarjeta-form.ancha{max-width:820px}
+.aviso{border-radius:6px; padding:10px 14px; margin:0 0 18px; font-size:.95rem}
+.aviso ul{margin:0; padding-left:18px}
+.aviso-exito{background:#E8F5E9; color:var(--aprobado); border:1px solid #A5D6A7}
+.aviso-error{background:#FDECEA; color:var(--rechazado); border:1px solid #F5B7B1}
+.buscador{display:grid; grid-template-columns:minmax(180px,1fr) 170px 215px 165px 150px auto; gap:10px; background:var(--blanco);
+          border:1px solid var(--borde); border-radius:var(--radio); padding:14px; margin-bottom:12px}
+
+/* 6. Tarjetas del catálogo ------------------------------------------- */
+.estanteria{display:grid; gap:20px;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.libro{background:#fff; border-left:8px solid var(--color);
+  border-radius:8px; transition:.25s}
+.libro{display:flex; flex-direction:column; padding:16px 16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.08); min-height:210px}
+.libro:hover{transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.libro h3{margin:.5em 0 .3em}
+.libro .autor{margin:0; color:var(--gris); font-size:.9rem}
+.libro .meta{margin:.3em 0 auto; font-size:.85rem; color:var(--color); font-weight:600}
+.libro .boton{margin-top:14px; align-self:flex-start; padding:7px 16px}
+.etiqueta{align-self:flex-start; background:var(--papel); border:1px solid var(--borde); color:var(--texto);
+          font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:999px}
+.resultado{color:var(--gris); margin:0 0 16px}
+.paginacion{display:flex; gap:6px; justify-content:center; margin-top:26px}
+.paginacion a{padding:6px 12px; border:1px solid var(--borde); border-radius:6px; background:var(--blanco); text-decoration:none}
+.paginacion a.actual{background:var(--tinta); color:var(--blanco)}
+.con-accion{display:flex; flex-direction:column; gap:6px}
+.portada{display:grid; grid-template-columns:1.6fr 1fr; gap:30px; align-items:center; background:var(--blanco);
+         border:1px solid var(--borde); border-radius:14px; padding:40px; margin-bottom:28px}
+.portada h1{font-size:2.1rem}
+.antetitulo{color:var(--dorado); font-weight:600; text-transform:uppercase; letter-spacing:.08em; font-size:.85rem; margin:0 0 8px}
+.acciones{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+.contadores{display:grid; gap:12px}
+.contadores div{background:var(--papel); border-left:5px solid var(--dorado); border-radius:var(--radio); padding:12px 16px}
+.contadores strong{display:block; font-family:"Merriweather",Georgia,serif; font-size:1.8rem; color:var(--tinta)}
+.contadores span{color:var(--gris); font-size:.9rem}
+.pasos{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:32px}
+.pasos article{background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); padding:20px}
+.pasos span{font-size:1.6rem}
+.pasos p{margin:0; color:var(--gris); font-size:.93rem}
+.titulo-seccion{margin-bottom:16px}
+
+/* 7. Lector ---------------------------------------------------------- */
+.migas{color:var(--gris); font-size:.9rem; margin:0 0 12px}
+.lector{display:grid; grid-template-columns:320px 1fr; gap:22px; align-items:start}
+.ficha{background:var(--blanco); border-top:8px solid var(--color); border-radius:var(--radio); padding:20px;
+       display:flex; flex-direction:column; gap:10px; box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ficha h1{font-size:1.3rem; margin:0}
+.ficha h1::after{display:none}
+.ficha .autor{margin:0; color:var(--gris)}
+.ficha dl{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:6px 0; font-size:.9rem}
+.ficha dt{color:var(--gris)}
+.ficha dd{margin:0; font-weight:600}
+.ficha .descripcion{font-size:.92rem; margin:0}
+.ficha form .boton{width:100%}
+.ficha > .boton{text-align:center}
+.visor{width:100%; height:80vh; border:1px solid #ddd}
+.visor{background:var(--blanco); border-radius:var(--radio)}
+.visor-bajo{height:50vh}
+
+/* 8. Tablas de los paneles ------------------------------------------- */
+.encabezado{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.resumen{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:6px 0 22px}
+.dato{background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); padding:14px 16px;
+      display:flex; flex-direction:column; gap:6px; text-decoration:none; color:inherit}
+.dato strong{font-family:"Merriweather",Georgia,serif; font-size:1.7rem; color:var(--tinta)}
+.dato .estado{align-self:flex-start}
+.tabla-desplazable{overflow-x:auto}
+.tabla{width:100%; border-collapse:collapse; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); font-size:.92rem}
+.tabla th{background:#F1ECE3; text-align:left; padding:10px 12px; font-size:.85rem; color:var(--tinta)}
+.tabla td{padding:10px 12px; border-top:1px solid var(--borde); vertical-align:top}
+.tabla tr.inactivo td{color:var(--gris)}
+.motivo{margin:4px 0 0; color:var(--rechazado); font-size:.85rem}
+.acciones-fila{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.acciones-fila form{margin:0}
+.mini{display:flex; gap:6px; align-items:center}
+.mini input{width:150px; padding:5px 8px; font-size:.85rem}
+.dos-paneles{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.panel{background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); padding:20px; margin-bottom:20px}
+.panel .tabla{border:0}
+.lista{list-style:none; padding:0; margin:0 0 16px}
+.lista li{display:flex; flex-direction:column; padding:8px 0; border-bottom:1px solid var(--borde)}
+.filtros{display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap}
+.filtros a{padding:5px 12px; border-radius:999px; border:1px solid var(--borde); background:var(--blanco); text-decoration:none; font-size:.9rem}
+.filtros a.actual{background:var(--tinta); color:var(--blanco)}
+.fila-form{display:grid; grid-template-columns:64px 1fr 150px 90px; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid var(--borde)}
+.fila-form.nueva{background:#FBF8F2}
+.fila-asig{grid-template-columns:52px 1fr 56px 80px}
+.fila-form .corto{text-align:center}
+.revision{display:grid; grid-template-columns:300px 1fr; gap:20px; align-items:start}
+.pendientes{display:flex; flex-direction:column; gap:10px}
+.pendientes .item{display:flex; flex-direction:column; gap:2px; background:var(--blanco); border-left:6px solid var(--color);
+                  border-radius:var(--radio); padding:12px; text-decoration:none; color:var(--texto); font-size:.9rem}
+.pendientes .item.actual{outline:2px solid var(--dorado)}
+.detalle{background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); padding:20px}
+.decision{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+.rechazo{display:flex; gap:8px; flex:1; min-width:280px}
+
+/* 9. Etiquetas de estado --------------------------------------------- */
+.estado{display:inline-block; font-size:.78rem; font-weight:600; padding:2px 10px; border-radius:999px; border:1px solid currentColor}
+.estado-aprobado{color:var(--aprobado); background:#E8F5E9}
+.estado-pendiente{color:var(--pendiente); background:#FEF3C7}
+.estado-rechazado{color:var(--rechazado); background:#FDECEA}
+
+/* 10. Diseño adaptable ------------------------------------------------ */
+@media (max-width:900px){
+  .buscador{grid-template-columns:1fr 1fr}
+  .buscador .buscar{grid-column:1 / -1}
+  .lector,.revision,.dos-paneles,.portada{grid-template-columns:1fr}
+  .pasos{grid-template-columns:1fr}
+  .en-linea{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .menu{display:none; flex-direction:column}
+  .btn-menu{display:block}
+  .menu{width:100%; align-items:stretch; padding-top:8px}
+  .buscador,.dos-columnas,.en-linea{grid-template-columns:1fr}
+  .portada{padding:24px}
+  .portada h1{font-size:1.6rem}
+  .tarjeta-form{padding:22px}
+  .visor{height:60vh}
+  .fila-form,.fila-asig{grid-template-columns:52px 1fr}
+}
